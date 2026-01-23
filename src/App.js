@@ -38,6 +38,19 @@ const App = () => {
   const API_BASE_URL = 'https://api.exchangerate-api.com/v4/latest';
   const FALLBACK_API = 'https://api.exchangerate.host/latest';
 
+  // Load history from localStorage - MOVE THIS OUTSIDE OF COMPONENT IF POSSIBLE
+  const loadHistory = useCallback(() => {
+    const savedHistory = localStorage.getItem('conversionHistory');
+    if (savedHistory) {
+      try {
+        setHistory(JSON.parse(savedHistory));
+      } catch (e) {
+        console.error('Failed to parse history:', e);
+        setHistory([]);
+      }
+    }
+  }, []);
+
   // Initialize currencies
   useEffect(() => {
     const initialCurrencies = [
@@ -61,7 +74,7 @@ const App = () => {
     ];
     setCurrencies(initialCurrencies);
     loadHistory();
-  }, []);
+  }, [loadHistory]); // FIXED: Added loadHistory as dependency
 
   // Fetch exchange rates with useCallback
   const fetchExchangeRates = useCallback(async () => {
@@ -197,14 +210,6 @@ const App = () => {
     });
   };
 
-  // Load history from localStorage
-  const loadHistory = useCallback(() => {
-    const savedHistory = localStorage.getItem('conversionHistory');
-    if (savedHistory) {
-      setHistory(JSON.parse(savedHistory));
-    }
-  }, []);
-
   // Clear history
   const clearHistory = () => {
     setHistory([]);
@@ -281,6 +286,14 @@ const App = () => {
     if (value === '' || /^\d*\.?\d*$/.test(value)) {
       setAmount(value);
     }
+  };
+
+  // Handle footer link clicks
+  const handleFooterLinkClick = (e, section) => {
+    e.preventDefault();
+    // In a real app, these would navigate to actual pages
+    // For now, we'll just show an alert
+    alert(`This would navigate to ${section} page in a production app`);
   };
 
   return (
@@ -651,7 +664,7 @@ const App = () => {
         )}
       </main>
 
-      {/* Footer */}
+      {/* Footer - FIXED: Replace href="#" with buttons or valid URLs */}
       <footer className="footer">
         <div className="footer-content">
           <div className="footer-left">
@@ -660,9 +673,25 @@ const App = () => {
           </div>
           
           <div className="footer-links">
-            <a href="#" className="footer-link">API Docs</a>
-            <a href="#" className="footer-link">Privacy</a>
-            <a href="#" className="footer-link">Terms</a>
+            {/* Fixed: Using buttons instead of invalid href="#" */}
+            <button 
+              onClick={(e) => handleFooterLinkClick(e, 'API Documentation')}
+              className="footer-link"
+            >
+              API Docs
+            </button>
+            <button 
+              onClick={(e) => handleFooterLinkClick(e, 'Privacy Policy')}
+              className="footer-link"
+            >
+              Privacy
+            </button>
+            <button 
+              onClick={(e) => handleFooterLinkClick(e, 'Terms of Service')}
+              className="footer-link"
+            >
+              Terms
+            </button>
           </div>
           
           <div className="footer-right">
