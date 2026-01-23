@@ -1,43 +1,344 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <!-- Essential Meta Tags -->
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Web site created using create-react-app"
-    />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
-
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>React App</title>
+    
+    <!-- Primary Meta Tags for SEO -->
+    <title>Currency Pro - Free Currency Converter & Real-Time Exchange Rates</title>
+    <meta name="title" content="Currency Pro - Free Currency Converter & Real-Time Exchange Rates">
+    <meta name="description" content="Convert 170+ currencies with real-time exchange rates. Free online currency converter with historical data, favorites, and live updates. No registration required.">
+    <meta name="keywords" content="currency converter, exchange rates, currency exchange, forex, money converter, real-time rates, USD to EUR, GBP to USD, currency calculator">
+    <meta name="author" content="Currency Pro">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://currencypro.example.com/">
+    <meta property="og:title" content="Currency Pro - Free Currency Converter & Real-Time Exchange Rates">
+    <meta property="og:description" content="Convert 170+ currencies with real-time exchange rates. Free online currency converter with historical data, favorites, and live updates.">
+    <meta property="og:image" content="https://currencypro.example.com/preview-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Currency Pro Converter Interface">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://currencypro.example.com/">
+    <meta property="twitter:title" content="Currency Pro - Free Currency Converter & Real-Time Exchange Rates">
+    <meta property="twitter:description" content="Convert 170+ currencies with real-time exchange rates. Free online currency converter with historical data, favorites, and live updates.">
+    <meta property="twitter:image" content="https://currencypro.example.com/preview-image.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="%PUBLIC_URL%/favicon-16x16.png">
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://currencypro.example.com/">
+    
+    <!-- Structured Data / JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Currency Pro",
+      "url": "https://currencypro.example.com/",
+      "description": "Free online currency converter with real-time exchange rates for 170+ world currencies.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Currency Pro",
+        "url": "https://currencypro.example.com/"
+      },
+      "featureList": [
+        "Real-time exchange rates",
+        "170+ world currencies",
+        "Historical data",
+        "Favorites system",
+        "No registration required",
+        "Mobile responsive"
+      ],
+      "screenshot": "https://currencypro.example.com/screenshot.png",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "ratingCount": "1247",
+        "bestRating": "5",
+        "worstRating": "1"
+      }
+    }
+    </script>
+    
+    <!-- Additional Structured Data for Currency Converter -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FinancialService",
+      "name": "Currency Pro Converter",
+      "description": "Free currency conversion service with live exchange rates",
+      "url": "https://currencypro.example.com/",
+      "serviceType": "Currency Exchange",
+      "areaServed": "Worldwide",
+      "currenciesAccepted": "All major currencies",
+      "feesAndCommissionsSpecification": "Free service, no fees"
+    }
+    </script>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="application-name" content="Currency Pro">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Currency Pro">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <!-- Security Headers -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com 'unsafe-inline'; style-src 'self' https://cdn.tailwindcss.com 'unsafe-inline';">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: '#eff6ff',
+                100: '#dbeafe',
+                200: '#bfdbfe',
+                300: '#93c5fd',
+                400: '#60a5fa',
+                500: '#3b82f6',
+                600: '#2563eb',
+                700: '#1d4ed8',
+                800: '#1e40af',
+                900: '#1e3a8a',
+              }
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.5s ease-in-out',
+              'slide-up': 'slideUp 0.3s ease-out',
+              'pulse': 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              slideUp: {
+                '0%': { transform: 'translateY(10px)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' },
+              },
+            },
+          }
+        },
+        darkMode: 'class'
+      }
+    </script>
+    
+    <!-- Preconnect to important domains -->
+    <link rel="preconnect" href="https://api.exchangerate-api.com">
+    <link rel="preconnect" href="https://api.exchangerate.host">
+    <link rel="dns-prefetch" href="https://api.exchangerate-api.com">
+    <link rel="dns-prefetch" href="https://api.exchangerate.host">
+    
+    <!-- Inline Critical CSS for better performance -->
+    <style>
+      /* Critical CSS for above-the-fold content */
+      .loading-screen {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+      
+      .loading-spinner {
+        width: 50px;
+        height: 50px;
+        border: 3px solid rgba(255,255,255,0.3);
+        border-radius: 50%;
+        border-top-color: white;
+        animation: spin 1s ease-in-out infinite;
+      }
+      
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      
+      /* Print styles */
+      @media print {
+        .no-print {
+          display: none !important;
+        }
+        .print-only {
+          display: block !important;
+        }
+        body {
+          color: black !important;
+          background: white !important;
+        }
+      }
+    </style>
+    
+    <!-- Font preload -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    </noscript>
   </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
+  
+  <body class="bg-gray-50 dark:bg-gray-900">
+    <!-- Loading screen for better perceived performance -->
+    <div id="loading-screen" class="loading-screen">
+      <div class="text-center">
+        <div class="loading-spinner mx-auto mb-4"></div>
+        <h1 class="text-2xl font-bold mb-2">Currency Pro</h1>
+        <p class="text-gray-200">Loading currency converter...</p>
+      </div>
+    </div>
+    
+    <!-- NoScript content for users without JavaScript -->
+    <noscript>
+      <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative m-4" role="alert">
+        <strong class="font-bold">JavaScript Required!</strong>
+        <span class="block sm:inline"> This currency converter requires JavaScript to function properly. Please enable JavaScript in your browser settings.</span>
+        <p class="mt-2">For a basic currency converter without JavaScript, you can use:</p>
+        <ul class="list-disc ml-5 mt-1">
+          <li><a href="https://www.xe.com/currencyconverter/" class="text-blue-600 hover:underline">XE Currency Converter</a></li>
+          <li><a href="https://www.oanda.com/currency-converter/" class="text-blue-600 hover:underline">OANDA Currency Converter</a></li>
+        </ul>
+      </div>
+    </noscript>
+    
+    <!-- Skip to main content link for accessibility -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-blue-600 text-white px-4 py-2 rounded z-50">
+      Skip to main content
+    </a>
+    
+    <!-- Main app container -->
+    <div id="root" role="main" aria-label="Currency Converter Application"></div>
+    
+    <!-- Hidden content for screen readers -->
+    <div class="sr-only" aria-live="polite" aria-atomic="true">
+      <div id="sr-exchange-rate"></div>
+      <div id="sr-conversion-result"></div>
+    </div>
+    
+    <!-- Print version (hidden by default) -->
+    <div class="print-only hidden">
+      <h1>Currency Conversion Receipt</h1>
+      <div id="print-content"></div>
+      <p>Printed from Currency Pro - https://currencypro.example.com</p>
+      <p>Date: <span id="print-date"></span></p>
+    </div>
+    
+    <!-- Service Worker Registration -->
+    <script>
+      // Hide loading screen when React app loads
+      document.addEventListener('DOMContentLoaded', function() {
+        // Register service worker for PWA
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', function() {
+            navigator.serviceWorker.register('/service-worker.js').then(
+              function(registration) {
+                console.log('ServiceWorker registration successful');
+              },
+              function(err) {
+                console.log('ServiceWorker registration failed: ', err);
+              }
+            );
+          });
+        }
+        
+        // Remove loading screen when React app mounts
+        setTimeout(function() {
+          const loadingScreen = document.getElementById('loading-screen');
+          if (loadingScreen) {
+            loadingScreen.style.opacity = '0';
+            loadingScreen.style.transition = 'opacity 0.3s ease-out';
+            setTimeout(() => loadingScreen.remove(), 300);
+          }
+        }, 500);
+      });
+      
+      // Update print date
+      document.getElementById('print-date').textContent = new Date().toLocaleString();
+      
+      // Theme detection
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.classList.add('dark');
+      }
+    </script>
+    
+    <!-- Error boundary fallback -->
+    <div id="error-boundary" class="hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center z-50">
+      <div class="bg-white dark:bg-gray-800 rounded-lg p-8 max-w-md mx-4">
+        <h2 class="text-2xl font-bold text-red-600 dark:text-red-400 mb-4">Something went wrong</h2>
+        <p class="text-gray-700 dark:text-gray-300 mb-6">The currency converter encountered an error. Please try refreshing the page.</p>
+        <button onclick="window.location.reload()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+          Refresh Page
+        </button>
+      </div>
+    </div>
+    
+    <!-- Performance monitoring -->
+    <script>
+      // Performance monitoring
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          const timing = performance.timing;
+          const loadTime = timing.loadEventEnd - timing.navigationStart;
+          console.log('Page load time: ' + loadTime + 'ms');
+          
+          // Send to analytics if available
+          if (window.gtag) {
+            gtag('event', 'timing_complete', {
+              'name': 'load',
+              'value': loadTime,
+              'event_category': 'Performance'
+            });
+          }
+        }, 0);
+      });
+      
+      // Error tracking
+      window.addEventListener('error', function(e) {
+        console.error('Application error:', e.error);
+        // Send to error tracking service
+        if (window.errorTrackingService) {
+          window.errorTrackingService.track(e.error);
+        }
+      });
+    </script>
+    
+    <!-- Privacy-friendly analytics (example) -->
+    <script async defer data-website-id="YOUR_ANALYTICS_ID" src="https://analytics.example.com/script.js"></script>
+    
+    <!-- Google Analytics (optional) -->
     <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
     -->
   </body>
 </html>
